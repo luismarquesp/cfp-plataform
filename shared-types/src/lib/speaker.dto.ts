@@ -5,3 +5,5 @@ export interface SpeakerDTO {
   talkTitle: string;
   isGDE: boolean;
 }
+
+export type CreateSpeakerPayload = Omit<SpeakerDTO, 'id'>;
