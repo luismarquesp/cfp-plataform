@@ -3,7 +3,7 @@
 ## 1. Dependências e Configuração de Testes (Jest)
 
 - [x] 1.1 Instalar `class-validator` e `class-transformer` no `package.json` raiz (`npm install class-validator class-transformer`) e verificar a presença das dependências no lockfile e em `node_modules`.
-- [ ] 1.2 Configurar Jest no projeto `frontend/` (`jest-preset-angular`, `frontend/jest.config.cts`, `frontend/src/test-setup.ts`, `types: ["jest"]` em `frontend/tsconfig.spec.json` e target `test` com `@nx/jest:jest` em `frontend/project.json`) e verificar que `npx nx test frontend` executa o `app.spec.ts` existente com sucesso.
+- [x] 1.2 Configurar Jest no projeto `frontend/` (`jest-preset-angular`, `frontend/jest.config.cts`, `frontend/src/test-setup.ts`, `types: ["jest"]` em `frontend/tsconfig.spec.json` e target `test` com `@nx/jest:jest` em `frontend/project.json`) e verificar que `npx nx test frontend` executa o `app.spec.ts` existente com sucesso.
 
 ## 2. Contrato Compartilhado (`shared-types`)
 
@@ -18,10 +18,10 @@
 
 ## 4. Frontend Angular Standalone + Signals + WAI-ARIA (`frontend/`)
 
-- [ ] 4.1 Registrar `provideHttpClient()` em `frontend/src/app/app.config.ts` e criar `frontend/src/app/cfp/cfp.service.ts` consumindo `SpeakerDTO` e `CreateSpeakerPayload` de `@cfp-platform/shared-types` para `POST /api/cfp` e `GET /api/cfp`, com teste unitário em Jest (`cfp.service.spec.ts`) usando `provideHttpClientTesting()`.
-- [ ] 4.2 Criar o componente standalone `frontend/src/app/cfp/cfp-submission.component.ts` (+ `.html` e `.css`) gerenciando estado e validação exclusivamente via Signals (`signal`, `computed`), com acessibilidade WAI-ARIA (`<label for>`, `aria-required="true"`, `aria-invalid`, `aria-describedby`, `role="alert"`, `aria-live="polite"`, `[disabled]`/`[attr.aria-disabled]`).
-- [ ] 4.3 Configurar a rota principal em `frontend/src/app/app.routes.ts` para `CfpSubmissionComponent` e atualizar `frontend/src/app/app.html` para renderizar `<router-outlet></router-outlet>`, verificando o build com `npx nx build frontend`.
-- [ ] 4.4 Criar `frontend/src/app/cfp/cfp-submission.component.spec.ts` em Jest validando o estado inicial dos Signals (`name`, `email`, `talkTitle`, `isGDE`, `status`), o bloqueio (`disabled`) do botão de envio no estado inicial/inválido, a habilitação com dados válidos e os atributos WAI-ARIA, executando `npx nx test frontend`.
+- [x] 4.1 Registrar `provideHttpClient()` em `frontend/src/app/app.config.ts` e criar `frontend/src/app/cfp/cfp.service.ts` consumindo `SpeakerDTO` e `CreateSpeakerPayload` de `@cfp-platform/shared-types` para `POST /api/cfp` e `GET /api/cfp`, com teste unitário em Jest (`cfp.service.spec.ts`) usando `provideHttpClientTesting()`.
+- [x] 4.2 Criar o componente standalone `frontend/src/app/cfp/cfp-submission.component.ts` (+ `.html` e `.css`) gerenciando estado e validação exclusivamente via Signals (`signal`, `computed`), com acessibilidade WAI-ARIA (`<label for>`, `aria-required="true"`, `aria-invalid`, `aria-describedby`, `role="alert"`, `aria-live="polite"`, `[disabled]`/`[attr.aria-disabled]`).
+- [x] 4.3 Configurar a rota principal em `frontend/src/app/app.routes.ts` para `CfpSubmissionComponent` e atualizar `frontend/src/app/app.html` para renderizar `<router-outlet></router-outlet>`, verificando o build com `npx nx build frontend`.
+- [x] 4.4 Criar `frontend/src/app/cfp/cfp-submission.component.spec.ts` em Jest validando o estado inicial dos Signals (`name`, `email`, `talkTitle`, `isGDE`, `status`), o bloqueio (`disabled`) do botão de envio no estado inicial/inválido, a habilitação com dados válidos e os atributos WAI-ARIA, executando `npx nx test frontend`.
 
 ## 5. Verificação de Integração
 

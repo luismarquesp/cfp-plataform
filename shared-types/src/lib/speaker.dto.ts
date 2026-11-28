@@ -7,3 +7,4 @@ export interface SpeakerDTO {
 }
 
 export type CreateSpeakerPayload = Omit<SpeakerDTO, 'id'>;
+

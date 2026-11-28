@@ -1,0 +1,116 @@
+<main class="cfp-container">
+  <section class="cfp-card" aria-labelledby="cfp-form-heading">
+    <h1 id="cfp-form-heading">Call for Papers — Submit Proposal</h1>
+    <p class="cfp-subtitle">
+      Share your talk idea with our conference committee. Fields marked with
+      <span aria-hidden="true">*</span> are required.
+    </p>
+
+    <form novalidate (submit)="onSubmit($event)" aria-labelledby="cfp-form-heading">
+      <div class="form-field">
+        <label for="speaker-name">
+          Speaker Name <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="speaker-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          aria-required="true"
+          [attr.aria-invalid]="showNameError() ? 'true' : 'false'"
+          [attr.aria-describedby]="showNameError() ? 'name-error' : null"
+          [value]="name()"
+          (input)="onNameInput($event)"
+          (blur)="markTouched('name')"
+        />
+        @if (showNameError()) {
+          <span id="name-error" class="field-error" role="alert">
+            {{ nameError() }}
+          </span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="speaker-email">
+          Email Address <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="speaker-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          aria-required="true"
+          [attr.aria-invalid]="showEmailError() ? 'true' : 'false'"
+          [attr.aria-describedby]="showEmailError() ? 'email-error' : null"
+          [value]="email()"
+          (input)="onEmailInput($event)"
+          (blur)="markTouched('email')"
+        />
+        @if (showEmailError()) {
+          <span id="email-error" class="field-error" role="alert">
+            {{ emailError() }}
+          </span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="talk-title">
+          Talk Title <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="talk-title"
+          name="talkTitle"
+          type="text"
+          required
+          aria-required="true"
+          [attr.aria-invalid]="showTalkTitleError() ? 'true' : 'false'"
+          [attr.aria-describedby]="showTalkTitleError() ? 'talk-title-error' : null"
+          [value]="talkTitle()"
+          (input)="onTalkTitleInput($event)"
+          (blur)="markTouched('talkTitle')"
+        />
+        @if (showTalkTitleError()) {
+          <span id="talk-title-error" class="field-error" role="alert">
+            {{ talkTitleError() }}
+          </span>
+        }
+      </div>
+
+      <div class="form-field checkbox-field">
+        <input
+          id="speaker-gde"
+          name="isGDE"
+          type="checkbox"
+          [checked]="isGDE()"
+          (change)="onIsGdeChange($event)"
+        />
+        <label for="speaker-gde">I am a Google Developer Expert (GDE)</label>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="isSubmitDisabled()"
+          [attr.aria-disabled]="isSubmitDisabled()"
+        >
+          {{ status() === 'submitting' ? 'Submitting...' : 'Submit Proposal' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="status-feedback" aria-live="polite" aria-atomic="true">
+      @if (status() === 'success' && submittedSpeaker(); as speaker) {
+        <p class="status-success">
+          Proposal "{{ speaker.talkTitle }}" submitted successfully for
+          {{ speaker.name }} (ID: {{ speaker.id }}).
+        </p>
+      }
+      @if (status() === 'error' && errorMessage(); as message) {
+        <p class="status-error">{{ message }}</p>
+      }
+    </div>
+  </section>
+</main>
