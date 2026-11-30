@@ -4,6 +4,7 @@ import {
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { SpeakerDTO } from '@cfp-platform/shared-types';
 import { CfpSubmissionComponent } from './cfp-submission.component';
 
@@ -16,7 +17,11 @@ describe('CfpSubmissionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CfpSubmissionComponent],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CfpSubmissionComponent);
@@ -169,5 +174,13 @@ describe('CfpSubmissionComponent', () => {
     expect(component.status()).toBe('error');
     const liveRegion = hostEl.querySelector('[aria-live="polite"]');
     expect(liveRegion?.textContent).toContain('Validation failed on server');
+  });
+
+  it('should render a navigation link to /dashboard', () => {
+    const navLink = hostEl.querySelector(
+      'nav a[href="/dashboard"]'
+    ) as HTMLAnchorElement | null;
+    expect(navLink).not.toBeNull();
+    expect(navLink?.textContent?.trim()).toBe('View Dashboard');
   });
 });

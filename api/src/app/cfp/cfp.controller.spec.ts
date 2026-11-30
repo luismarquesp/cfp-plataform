@@ -29,6 +29,30 @@ describe('CfpController', () => {
       metatype: CreateSpeakerDto,
     });
 
+  it('should return an empty array when no speakers have been submitted', () => {
+    expect(controller.findAll()).toEqual([]);
+  });
+
+  it('should return all submitted speakers in order', async () => {
+    const firstPayload = {
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+      talkTitle: 'Analytical Engine Patterns',
+      isGDE: true,
+    };
+    const secondPayload = {
+      name: 'Grace Hopper',
+      email: 'grace@example.com',
+      talkTitle: 'Compilers for Everyone',
+      isGDE: false,
+    };
+
+    const first = controller.create(await validateBody(firstPayload));
+    const second = controller.create(await validateBody(secondPayload));
+
+    expect(controller.findAll()).toEqual([first, second]);
+  });
+
   it('should create a speaker from a valid payload and list it', async () => {
     const validPayload = {
       name: 'Ada Lovelace',

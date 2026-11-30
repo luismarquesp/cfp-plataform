@@ -1,10 +1,17 @@
 <main class="cfp-container">
   <section class="cfp-card" aria-labelledby="cfp-form-heading">
-    <h1 id="cfp-form-heading">Call for Papers — Submit Proposal</h1>
-    <p class="cfp-subtitle">
-      Share your talk idea with our conference committee. Fields marked with
-      <span aria-hidden="true">*</span> are required.
-    </p>
+    <header class="cfp-header">
+      <div>
+        <h1 id="cfp-form-heading">Call for Papers — Submit Proposal</h1>
+        <p class="cfp-subtitle">
+          Share your talk idea with our conference committee. Fields marked with
+          <span aria-hidden="true">*</span> are required.
+        </p>
+      </div>
+      <nav aria-label="CFP Navigation">
+        <a routerLink="/dashboard" class="nav-button">View Dashboard</a>
+      </nav>
+    </header>
 
     <form novalidate (submit)="onSubmit($event)" aria-labelledby="cfp-form-heading">
       <div class="form-field">
