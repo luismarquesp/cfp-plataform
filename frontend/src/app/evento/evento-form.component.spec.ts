@@ -98,6 +98,22 @@ describe('EventoFormComponent', () => {
     );
   });
 
+  it('should show errors for each field as the user tabs through empty fields', async () => {
+    (hostEl.querySelector('#evento-nome') as HTMLInputElement).dispatchEvent(
+      new Event('blur')
+    );
+    await fixture.whenStable();
+    (
+      hostEl.querySelector('#evento-endereco') as HTMLInputElement
+    ).dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+
+    expect(hostEl.querySelector('#evento-nome-error')).not.toBeNull();
+    expect(
+      hostEl.querySelector('#evento-endereco-error')?.textContent
+    ).toContain('O endereço é obrigatório.');
+  });
+
   it('should treat whitespace-only nome as missing', async () => {
     const nomeInput = setInputValue('#evento-nome', '   ');
     nomeInput.dispatchEvent(new Event('blur'));

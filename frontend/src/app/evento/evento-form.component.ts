@@ -14,6 +14,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { EventoDTO } from '@cfp-platform/shared-types';
+import { merge } from 'rxjs';
 import { EventoService } from './evento.service';
 
 type SubmissionStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -78,9 +79,13 @@ export class EventoFormComponent {
   readonly errorMessage = signal<string | null>(null);
   readonly submittedEvento = signal<EventoDTO | null>(null);
 
-  private readonly formEvent = toSignal(this.form.events, {
-    initialValue: null,
-  });
+  private readonly formEvent = toSignal(
+    merge(
+      this.form.events,
+      ...Object.values(this.form.controls).map((control) => control.events)
+    ),
+    { initialValue: null }
+  );
 
   readonly isFormValid = computed(() => {
     this.formEvent();
