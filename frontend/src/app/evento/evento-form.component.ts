@@ -10,6 +10,7 @@ import {
   AbstractControl,
   FormBuilder,
   ReactiveFormsModule,
+  ValidationErrors,
   Validators,
 } from '@angular/forms';
 import { EventoDTO } from '@cfp-platform/shared-types';
@@ -38,8 +39,17 @@ const ERROR_MESSAGES: Record<EventoField, Record<string, string>> = {
   },
 };
 
-const trimmedRequired = (control: AbstractControl<string>) =>
-  control.value?.trim() ? null : { required: true };
+const trimmedText =
+  (minLength: number) =>
+  (control: AbstractControl<string>): ValidationErrors | null => {
+    const length = control.value?.trim().length ?? 0;
+    if (length === 0) {
+      return { required: true };
+    }
+    return length < minLength
+      ? { minlength: { requiredLength: minLength, actualLength: length } }
+      : null;
+  };
 
 @Component({
   selector: 'app-evento-form',
@@ -54,8 +64,8 @@ export class EventoFormComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
 
   readonly form = this.fb.group({
-    nome: ['', [trimmedRequired, Validators.minLength(2)]],
-    endereco: ['', [trimmedRequired, Validators.minLength(5)]],
+    nome: ['', trimmedText(2)],
+    endereco: ['', trimmedText(5)],
     capacidade: this.fb.control<number | null>(null, [
       Validators.required,
       Validators.min(1),

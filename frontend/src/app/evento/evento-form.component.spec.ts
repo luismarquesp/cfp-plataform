@@ -108,6 +108,18 @@ describe('EventoFormComponent', () => {
     );
   });
 
+  it('should ignore surrounding whitespace when checking minimum length', async () => {
+    fillValidForm();
+    const nomeInput = setInputValue('#evento-nome', ' a ');
+    nomeInput.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+
+    expect(component.isFormValid()).toBe(false);
+    expect(component.fieldErrors().nome).toBe(
+      'O nome do evento deve ter pelo menos 2 caracteres.'
+    );
+  });
+
   it('should enable submit when all fields are valid', async () => {
     fillValidForm();
     await fixture.whenStable();
