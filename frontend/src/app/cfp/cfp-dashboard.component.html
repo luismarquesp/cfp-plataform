@@ -1,0 +1,62 @@
+<main class="cfp-container">
+  <section
+    class="cfp-card cfp-dashboard-card"
+    aria-labelledby="cfp-dashboard-heading"
+  >
+    <header class="cfp-header">
+      <div>
+        <h1 id="cfp-dashboard-heading">Call for Papers — Submitted Proposals</h1>
+        <p class="cfp-subtitle">
+          Review all talk proposals submitted to the conference committee.
+        </p>
+      </div>
+      <nav aria-label="CFP Navigation">
+        <a routerLink="/" class="nav-button">Submit Proposal</a>
+      </nav>
+    </header>
+
+    @if (errorMessage(); as message) {
+      <div class="status-error" role="alert">{{ message }}</div>
+    }
+
+    <div class="status-feedback" aria-live="polite" aria-atomic="true">
+      @if (isLoading()) {
+        <p class="status-info">Loading submitted proposals...</p>
+      } @else if (!errorMessage() && speakers().length === 0) {
+        <p class="status-info">No talk proposals have been submitted yet.</p>
+      }
+    </div>
+
+    @if (!isLoading() && !errorMessage() && speakers().length > 0) {
+      <div class="table-wrapper">
+        <table class="proposals-table">
+          <thead>
+            <tr>
+              <th scope="col">Speaker</th>
+              <th scope="col">Email</th>
+              <th scope="col">Talk Title</th>
+              <th scope="col">GDE</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (speaker of speakers(); track speaker.id) {
+              <tr>
+                <td>{{ speaker.name }}</td>
+                <td>{{ speaker.email }}</td>
+                <td>{{ speaker.talkTitle }}</td>
+                <td>
+                  <span
+                    class="gde-badge"
+                    [class.gde-badge--yes]="speaker.isGDE"
+                  >
+                    {{ speaker.isGDE ? 'Yes' : 'No' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>
