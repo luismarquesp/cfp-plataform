@@ -24,4 +24,9 @@
   --cfp-error-bg: #fee2e2;
   --cfp-error-text: #7f1d1d;
   --cfp-error-border: #fca5a5;
+  --cfp-nav-height: 4rem;
+}
+
+body {
+  margin: 0;
 }

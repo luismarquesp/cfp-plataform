@@ -1,1 +1,19 @@
+<header class="app-header">
+  <nav class="app-nav" aria-label="Navegação principal">
+    <ul class="app-nav__list">
+      @for (item of navItems; track item.path) {
+        <li>
+          <a
+            class="app-nav__link"
+            [routerLink]="item.path"
+            routerLinkActive="app-nav__link--active"
+            ariaCurrentWhenActive="page"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>
 <router-outlet></router-outlet>

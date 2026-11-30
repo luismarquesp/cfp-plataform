@@ -1,0 +1,134 @@
+.cfp-container {
+  box-sizing: border-box;
+  min-height: calc(100vh - var(--cfp-nav-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background-color: var(--cfp-bg-page);
+  font-family: var(--cfp-font-sans);
+  color: var(--cfp-text-primary);
+}
+
+.cfp-card {
+  width: 100%;
+  max-width: 34rem;
+  background-color: var(--cfp-bg-card);
+  border: 1px solid var(--cfp-border-card);
+  border-radius: var(--cfp-radius-card);
+  padding: 2rem;
+  box-shadow: var(--cfp-shadow-card);
+}
+
+.cfp-header {
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--cfp-text-primary);
+}
+
+.cfp-subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--cfp-text-secondary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  column-gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--cfp-text-heading);
+}
+
+.form-field input {
+  padding: 0.625rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--cfp-border-input);
+  border-radius: var(--cfp-radius-control);
+  background-color: var(--cfp-bg-card);
+  color: var(--cfp-text-primary);
+}
+
+.form-field input:focus-visible,
+.submit-button:focus-visible {
+  outline: 3px solid var(--cfp-focus-ring);
+  outline-offset: 2px;
+}
+
+.form-field input[aria-invalid='true'] {
+  border-color: var(--cfp-danger);
+}
+
+.field-error {
+  font-size: 0.875rem;
+  color: var(--cfp-danger);
+  font-weight: 500;
+}
+
+.form-actions {
+  margin-top: 1.5rem;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cfp-primary-contrast);
+  background-color: var(--cfp-primary);
+  border: none;
+  border-radius: var(--cfp-radius-control);
+  cursor: pointer;
+}
+
+.submit-button:hover:not(:disabled) {
+  background-color: var(--cfp-primary-hover);
+}
+
+.submit-button:disabled {
+  background-color: var(--cfp-disabled-bg);
+  color: var(--cfp-text-primary);
+  cursor: not-allowed;
+}
+
+.status-feedback {
+  margin-top: 1.25rem;
+}
+
+.status-success,
+.status-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--cfp-radius-control);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.status-success {
+  background-color: var(--cfp-success-bg);
+  color: var(--cfp-success-text);
+  border: 1px solid var(--cfp-success-border);
+}
+
+.status-error {
+  background-color: var(--cfp-error-bg);
+  color: var(--cfp-error-text);
+  border: 1px solid var(--cfp-error-border);
+}

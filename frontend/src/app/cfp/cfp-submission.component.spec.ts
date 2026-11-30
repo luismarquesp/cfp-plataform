@@ -176,11 +176,4 @@ describe('CfpSubmissionComponent', () => {
     expect(liveRegion?.textContent).toContain('Validation failed on server');
   });
 
-  it('should render a navigation link to /dashboard', () => {
-    const navLink = hostEl.querySelector(
-      'nav a[href="/dashboard"]'
-    ) as HTMLAnchorElement | null;
-    expect(navLink).not.toBeNull();
-    expect(navLink?.textContent?.trim()).toBe('View Dashboard');
-  });
 });

@@ -1,0 +1,53 @@
+.app-header {
+  box-sizing: border-box;
+  height: var(--cfp-nav-height);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background-color: var(--cfp-bg-card);
+  border-bottom: 1px solid var(--cfp-border-card);
+  box-shadow: var(--cfp-shadow-card);
+  font-family: var(--cfp-font-sans);
+}
+
+.app-nav {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.app-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-nav__link {
+  display: inline-block;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--cfp-text-secondary);
+  border-radius: var(--cfp-radius-control);
+  white-space: nowrap;
+}
+
+.app-nav__link:hover {
+  color: var(--cfp-text-primary);
+  background-color: var(--cfp-bg-page);
+}
+
+.app-nav__link--active,
+.app-nav__link--active:hover {
+  color: var(--cfp-primary-contrast);
+  background-color: var(--cfp-primary);
+}
+
+.app-nav__link:focus-visible {
+  outline: 3px solid var(--cfp-focus-ring);
+  outline-offset: 2px;
+}

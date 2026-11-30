@@ -7,13 +7,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SpeakerDTO } from '@cfp-platform/shared-types';
 
 @Component({
   selector: 'app-cfp-dashboard',
   standalone: true,
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './cfp-dashboard.component.html',
   styleUrl: './cfp-dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
