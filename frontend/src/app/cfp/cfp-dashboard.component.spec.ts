@@ -138,15 +138,4 @@ describe('CfpDashboardComponent', () => {
     );
   });
 
-  it('should render a navigation link back to the submission form', async () => {
-    fixture.detectChanges();
-    httpMock.expectOne('/api/cfp').flush([]);
-    await fixture.whenStable();
-
-    const navLink = hostEl.querySelector(
-      'nav a[href="/"]'
-    ) as HTMLAnchorElement | null;
-    expect(navLink).not.toBeNull();
-    expect(navLink?.textContent?.trim()).toBe('Submit Proposal');
-  });
 });

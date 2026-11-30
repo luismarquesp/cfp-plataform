@@ -1,0 +1,133 @@
+<main class="cfp-container" lang="pt-BR">
+  <section class="cfp-card" aria-labelledby="evento-form-heading">
+    <header class="cfp-header">
+      <div>
+        <h1 id="evento-form-heading">Cadastro de Local do Evento</h1>
+        <p class="cfp-subtitle">
+          Informe os dados do local onde o evento será realizado. Campos
+          marcados com <span aria-hidden="true">*</span> são obrigatórios.
+        </p>
+      </div>
+    </header>
+
+    <form
+      novalidate
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      aria-labelledby="evento-form-heading"
+    >
+      <div class="form-field">
+        <label for="evento-nome">
+          Nome do evento <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="evento-nome"
+          type="text"
+          formControlName="nome"
+          required
+          aria-required="true"
+          [attr.aria-invalid]="fieldErrors().nome ? 'true' : 'false'"
+          [attr.aria-describedby]="fieldErrors().nome ? 'evento-nome-error' : null"
+        />
+        @if (fieldErrors().nome; as message) {
+          <span id="evento-nome-error" class="field-error" role="alert">
+            {{ message }}
+          </span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="evento-endereco">
+          Endereço <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="evento-endereco"
+          type="text"
+          formControlName="endereco"
+          autocomplete="street-address"
+          required
+          aria-required="true"
+          [attr.aria-invalid]="fieldErrors().endereco ? 'true' : 'false'"
+          [attr.aria-describedby]="
+            fieldErrors().endereco ? 'evento-endereco-error' : null
+          "
+        />
+        @if (fieldErrors().endereco; as message) {
+          <span id="evento-endereco-error" class="field-error" role="alert">
+            {{ message }}
+          </span>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="evento-capacidade">
+            Capacidade <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="evento-capacidade"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            step="1"
+            formControlName="capacidade"
+            required
+            aria-required="true"
+            [attr.aria-invalid]="fieldErrors().capacidade ? 'true' : 'false'"
+            [attr.aria-describedby]="
+              fieldErrors().capacidade ? 'evento-capacidade-error' : null
+            "
+          />
+          @if (fieldErrors().capacidade; as message) {
+            <span id="evento-capacidade-error" class="field-error" role="alert">
+              {{ message }}
+            </span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="evento-data">
+            Data <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="evento-data"
+            type="date"
+            formControlName="data"
+            required
+            aria-required="true"
+            [attr.aria-invalid]="fieldErrors().data ? 'true' : 'false'"
+            [attr.aria-describedby]="fieldErrors().data ? 'evento-data-error' : null"
+          />
+          @if (fieldErrors().data; as message) {
+            <span id="evento-data-error" class="field-error" role="alert">
+              {{ message }}
+            </span>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="isSubmitDisabled()"
+          [attr.aria-disabled]="isSubmitDisabled()"
+        >
+          {{ status() === 'submitting' ? 'Cadastrando...' : 'Cadastrar Evento' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="status-feedback" aria-live="polite" aria-atomic="true">
+      @if (status() === 'success' && submittedEvento(); as evento) {
+        <p class="status-success">
+          Evento "{{ evento.nome }}" cadastrado com sucesso para
+          {{ evento.capacidade }} pessoas (ID: {{ evento.id }}).
+        </p>
+      }
+      @if (status() === 'error' && errorMessage(); as message) {
+        <p class="status-error">{{ message }}</p>
+      }
+    </div>
+  </section>
+</main>

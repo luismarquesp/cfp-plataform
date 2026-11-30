@@ -5,7 +5,6 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SpeakerDTO } from '@cfp-platform/shared-types';
 import { CfpService } from './cfp.service';
 
@@ -22,7 +21,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 @Component({
   selector: 'app-cfp-submission',
   standalone: true,
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './cfp-submission.component.html',
   styleUrl: './cfp-submission.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

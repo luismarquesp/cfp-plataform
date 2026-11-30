@@ -16,4 +16,23 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
   });
+
+  it('should render exactly the three main navigation options', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const links = Array.from(
+      compiled.querySelectorAll('nav[aria-label="Navegação principal"] a')
+    ).map((a) => ({
+      label: a.textContent?.trim(),
+      href: a.getAttribute('href'),
+    }));
+
+    expect(links).toEqual([
+      { label: 'Cadastro de eventos', href: '/event/new' },
+      { label: 'Cadastro de palestra', href: '/talks/new' },
+      { label: 'Dashboard', href: '/dashboard' },
+    ]);
+  });
 });
